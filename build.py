@@ -60,12 +60,13 @@ def build():
 
         font_css = re.sub(r'url\((https://[^)]+)\)', local_font, font_css)
         (output / 'fonts.css').write_text(font_css, encoding='utf-8')
+        css_version = hashlib.sha256((output / 'styles.css').read_bytes()).hexdigest()[:12]
         for page in pages:
             html = (output / page).read_text(encoding='utf-8')
             html = re.sub(r'    <link[^>]+href="https://fonts\.(?:googleapis|gstatic)\.com[^>]+/>\n', '', html)
             html = html.replace('    <link rel="stylesheet" href="styles.css" />',
                                 '    <link rel="stylesheet" href="fonts.css" />\n'
-                                '    <link rel="stylesheet" href="styles.css" />')
+                                f'    <link rel="stylesheet" href="styles.css?v={css_version}" />')
             html = html.replace('Хостинг і сервіс шрифтів можуть обробляти технічні дані, необхідні для показу сторінки.',
                                 'Хостинг може обробляти технічні дані, необхідні для показу сторінки.')
             (output / page).write_text(html, encoding='utf-8')
