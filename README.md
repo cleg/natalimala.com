@@ -41,18 +41,18 @@ Open http://localhost:8000/.
 
 ## GitHub Pages
 
-Pushes to `main` run `.github/workflows/pages.yml`: build on macOS, then
-publish only `dist/` through GitHub Pages. Source files remain at the repository
-root; generated output and font caches are not committed.
+Run `./publish.sh` to build locally, check JavaScript and publish the contents
+of `dist/` to the dedicated `gh-pages` branch. The script uses your Git push
+credentials and does not force-push. Keep source changes on `main`; pushes to
+`main` do not publish the site.
 
-In repository Settings → Pages, select GitHub Actions as the publishing source.
-Until DNS is ready, use https://cleg.github.io/natalimala.com/.
-The canonical and Open Graph URLs intentionally target the final domain.
+In Settings → Pages, use **Deploy from a branch**, `gh-pages`, `/ (root)`.
+The publish script preserves the custom domain via `CNAME` and writes
+`.nojekyll` so GitHub Pages serves the static files as built. Keep HTTPS enforced.
+Domain email is configured separately with a mail provider, not GitHub Pages.
 
-When DNS becomes available, set the Pages custom domain to `natalimala.com`
-before pointing DNS at GitHub Pages, then enable Enforce HTTPS when available.
-For an Actions deployment, a `CNAME` file is not required. Domain email is
-configured separately with a mail provider, not GitHub Pages.
+The **Build website (manual)** Actions workflow can still be run on demand to
+build and download a `website` artifact. It does not update the live site.
 
 To regenerate the mobile portrait after replacing `photo.jpg`:
 
