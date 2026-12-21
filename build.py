@@ -37,7 +37,8 @@ def build():
     # Build in a temporary directory; preserve the previous output on failure.
     with tempfile.TemporaryDirectory(prefix='.build-', dir=ROOT) as temporary:
         output = Path(temporary)
-        for name in ('index.html', 'styles.css', 'script.js', 'photo.jpg',
+        pages = ('index.html', 'individual.html', 'couples.html', 'sexology.html')
+        for name in (*pages, 'styles.css', 'script.js', 'photo.jpg',
                      'photo-mobile.jpg', 'favicon.svg', 'og-image.png',
                      'robots.txt', 'sitemap.xml'):
             shutil.copyfile(ROOT / name, output / name)
@@ -59,14 +60,15 @@ def build():
 
         font_css = re.sub(r'url\((https://[^)]+)\)', local_font, font_css)
         (output / 'fonts.css').write_text(font_css, encoding='utf-8')
-        html = (output / 'index.html').read_text(encoding='utf-8')
-        html = re.sub(r'    <link[^>]+href="https://fonts\.(?:googleapis|gstatic)\.com[^>]+/>\n', '', html)
-        html = html.replace('    <link rel="stylesheet" href="styles.css" />',
-                            '    <link rel="stylesheet" href="fonts.css" />\n'
-                            '    <link rel="stylesheet" href="styles.css" />')
-        html = html.replace('Хостинг і сервіс шрифтів можуть обробляти технічні дані, необхідні для показу сторінки.',
-                            'Хостинг може обробляти технічні дані, необхідні для показу сторінки.')
-        (output / 'index.html').write_text(html, encoding='utf-8')
+        for page in pages:
+            html = (output / page).read_text(encoding='utf-8')
+            html = re.sub(r'    <link[^>]+href="https://fonts\.(?:googleapis|gstatic)\.com[^>]+/>\n', '', html)
+            html = html.replace('    <link rel="stylesheet" href="styles.css" />',
+                                '    <link rel="stylesheet" href="fonts.css" />\n'
+                                '    <link rel="stylesheet" href="styles.css" />')
+            html = html.replace('Хостинг і сервіс шрифтів можуть обробляти технічні дані, необхідні для показу сторінки.',
+                                'Хостинг може обробляти технічні дані, необхідні для показу сторінки.')
+            (output / page).write_text(html, encoding='utf-8')
 
         with tempfile.TemporaryDirectory() as icon_temporary:
             subprocess.run(['qlmanage', '-t', '-s', '512', '-o', icon_temporary,

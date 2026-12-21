@@ -2,6 +2,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   const desktop = window.matchMedia('(min-width: 1001px)');
   const svg = document.getElementById('rings');
+  if (!svg) return;
   function renderRings() {
     if (!desktop.matches || svg.childElementCount) return;
   const ns = 'http://www.w3.org/2000/svg';
