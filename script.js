@@ -117,6 +117,13 @@
   });
 })();
 
+// Track opening the inline contact choices, not closing them.
+const heroBooking = document.querySelector('.hero-booking');
+heroBooking?.addEventListener('toggle', () => {
+  if (!heroBooking.open || typeof window.gtag !== 'function') return;
+  window.gtag('event', 'contact_cta_click', { transport_type: 'beacon', cta_location: 'hero' });
+});
+
 // Count the first viewport entry only, without requiring the whole section to fit.
 (() => {
   const pricing = document.getElementById('price');

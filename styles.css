@@ -44,12 +44,17 @@ header nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .hero-services a { text-decoration: underline; text-underline-offset: .18em; }
 
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.065em; line-height: .98; margin: 0; }
-h1 { font-size: clamp(4.2rem, 9.3vw, 9.1rem); }
-.hero-intro { font-size: clamp(1.25rem, 1.8vw, 1.65rem); line-height: 1.4; margin: 2.3rem 0 1.3rem; }
-.hero-welcome { font-size: .9rem; line-height: 1.6; margin: 0 0 2rem; max-width: 340px; }
+.hero h1 { font-size: clamp(2.35rem, 4.9vw, 5.25rem); line-height: 1.04; margin-top: .75rem; }
+.hero-intro { font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.55; margin: 1.25rem 0 1rem; max-width: 42ch; }
 .button { align-items: center; background: var(--wine); color: var(--ivory); display: inline-flex; font-size: 1rem; gap: 1.5rem; letter-spacing: .03em; padding: 1.2rem 2.5rem; width: min(100%, 380px); justify-content: space-between; max-width: 100%; transition: background .2s, transform .2s; }
 .button:hover { background: #762832; transform: translateY(-2px); }
 .button span { color: var(--pale-rose); font-size: 1.1rem; }
+.hero-booking summary, .service-booking { gap: .75rem; padding-inline: 1.2rem; }
+.hero-booking summary { cursor: pointer; list-style: none; }
+.hero-booking summary::-webkit-details-marker { display: none; }
+.hero-booking[open] summary span { transform: rotate(180deg); }
+.hero-booking .hero-contact-links { margin-top: .65rem; }
+.hero-booking-meta { font-size: .8rem; line-height: 1.5; margin: .65rem 0 0; }
 .hero-contact { max-width: 380px; }
 .hero-contact-title { font-size: 1rem; line-height: 1.5; margin: 0 0 .75rem; }
 .hero-contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; list-style: none; margin: 0; padding: 0; }
@@ -149,7 +154,7 @@ h2 { font-size: clamp(2.85rem, 5.4vw, 5.5rem); }
 .contact > * { position: relative; z-index: 1; }
 .contact .section-label { color: var(--pale-rose); }
 .contact-layout { align-items: center; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); margin-top: 3.8rem; }
-.contact h2 { font-size: clamp(3.5rem, 7vw, 7rem); margin: 0 0 1.8rem; }
+.contact h2 { overflow-wrap: break-word; font-size: clamp(3.5rem, 7vw, 7rem); margin: 0 0 1.8rem; }
 .contact-intro > p { font-size: 1rem; line-height: 1.65; }
 .contact-email { border-bottom: 1px solid var(--pale-rose); display: inline-block; font-size: clamp(.9rem, 1.5vw, 1.2rem); margin-top: 1rem; overflow-wrap: anywhere; padding-bottom: .3rem; }
 .contact-intro .contact-location { color: var(--pale-rose); font-size: .8rem; margin-top: 2rem; }
@@ -221,10 +226,9 @@ footer .privacy-note { border-top: 1px solid rgba(90, 23, 32, .2); flex-basis: 1
 
 .service-page .service-intro { padding-top: clamp(8rem, 14vw, 11rem); }
 .service-page h1 { font-size: clamp(2.55rem, 6.8vw, 6.5rem); line-height: 1.14; margin: 1rem 0 1.5rem; max-width: 13ch; overflow-wrap: break-word; }
-.service-page h2 { font-size: clamp(2.1rem, 4.3vw, 4rem); line-height: 1.2; margin-top: 0; }
+.service-page h2:not(#contact-title) { font-size: clamp(2.1rem, 4.3vw, 4rem); line-height: 1.2; margin-top: 0; }
 .service-lead { font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.55; max-width: 55ch; }
 .service-prose { max-width: 65ch; }
 .service-examples h3 { font-weight: 400; margin: 0 0 .5rem; }
 .service-examples p { margin: 0; max-width: 53ch; }
 .service-page .faq-list { margin-top: 0; }
-.service-page .hero-contact { margin: 1.5rem 0; }
